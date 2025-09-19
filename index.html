@@ -1,0 +1,495 @@
+
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Монголын гоо сайхны салбарын FACEBOOK орчны хандалтын тайлан</title>
+  <style>
+:root{
+  --bg1:#fff1f7; --bg2:#ecebff; --card:#ffffff; --ink:#111827; --muted:#6b7280;
+  --primary:#ec4899; --border:#f3d0e1; --shadow:0 10px 24px rgba(236,72,153,.14);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color:var(--ink);
+  background: radial-gradient(900px 500px at 20% -10%, var(--bg1), transparent 60%),
+              radial-gradient(700px 420px at 120% -20%, var(--bg2), transparent 60%),
+              #fff;
+}
+.container{
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: clamp(12px, 2.5vw, 28px);
+}
+
+header.report-header{
+  display:grid; grid-template-columns:64px 1fr; gap:16px; align-items:center;
+  background:var(--card); padding:16px 20px; border-radius:var(--radius);
+  box-shadow:var(--shadow); border:1px solid var(--border);
+}
+.logo{width:64px; height:64px; border-radius:50%;
+       background: radial-gradient(circle at 30% 30%, #ff6cab, #9b5cff);}
+.title{color:var(--primary); font-size:clamp(18px,3vw,28px); font-weight:800; margin:0 0 4px 0;}
+.subtitle{color:var(--muted); font-size:14px;}
+
+.kpi-grid{margin-top:16px; display:grid; gap:14px; grid-template-columns: repeat(5, minmax(160px,1fr));}
+.kpi{background:var(--card); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); border:1px solid var(--border);}
+.kpi .label{color:var(--primary); font-size:12px; margin-bottom:8px; letter-spacing:.4px;}
+.kpi .value{font-size:clamp(18px,3.6vw,26px); font-weight:800;}
+
+.card{background:var(--card); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow); border:1px solid var(--border); margin-top:16px;}
+.card h3{color:var(--primary); margin:2px 0 12px 0; font-size:16px;}
+
+.legend{margin:8px 0}
+.table-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:12px}
+.table-wrap.narrow table{min-width: 560px;}
+table{width:100%; border-collapse:collapse; font-size:14px; background:#fff; min-width: 820px;}
+th,td{padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:middle; white-space:nowrap}
+thead th{background:#fff5f9; color:var(--primary); font-weight:700; user-select:none; cursor:pointer; position:relative}
+thead th.no-sort{cursor:default}
+tbody tr:hover{background:#fff5f9}
+a{color:var(--primary); text-decoration:none} a:hover{text-decoration:underline}
+.row-no{font-variant-numeric:tabular-nums; color:var(--muted)}
+.na{ color: var(--muted); font-style: italic; }
+
+.heat-chip{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:8px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pagination{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:12px 0 0 0}
+.page-btn{border:1px solid var(--border); background:var(--card); color:var(--ink);
+          padding:6px 10px; border-radius:10px; cursor:pointer; box-shadow:var(--shadow)}
+.page-btn[disabled]{opacity:.5; cursor:not-allowed}
+.page-btn.active{background:var(--primary); color:#fff; border-color:var(--primary)}
+.rows-select{border:1px solid var(--border); border-radius:8px; padding:6px 8px; background:#fff}
+.page-info{color:var(--muted); font-size:12px}
+.flex-spacer{flex:1}
+
+thead th .arrow{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:12px; color:#b36c8d}
+thead th[aria-sort="asc"] .arrow::after{content:"▲"}
+thead th[aria-sort="desc"] .arrow::after{content:"▼"}
+
+/* Responsive tweaks */
+@media (max-width: 1024px){
+  .kpi-grid{grid-template-columns: repeat(3, minmax(160px,1fr));}
+  table{min-width: 720px;}
+}
+@media (max-width: 640px){
+  .kpi-grid{grid-template-columns: repeat(2, minmax(140px,1fr));}
+  table{min-width: 620px;}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="report-header">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <div class="title">Монголын гоо сайхны салбарын FACEBOOK орчны хандалтын тайлан</div>
+        <div class="subtitle">Тайлан хамарсан хугацаа : 2025.05.01 -аас 2025.08.27 • Тайлан гаргасан 2025.08.27</div>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Пэйжийн тоо</div><div class="value">34</div></div>
+      <div class="kpi"><div class="label">Нийт дагагчдын тоо</div><div class="value">2,253,651</div></div>
+      <div class="kpi"><div class="label">Дундаж дагагчийн тоо</div><div class="value">40,000</div></div>
+      <div class="kpi"><div class="label">Нийт постын тоо</div><div class="value">3,045</div></div>
+      <div class="kpi"><div class="label">Нийт хандалтын тоо</div><div class="value">211,447</div></div>
+    </section>
+
+    <section class="card">
+      <h3>Тайлангийн хугацаан дах пэйж бүрийн дагагч, постын тоо, хандалтын нийлбэр</h3>
+      
+<div class="table-wrap">
+  <table id="tbl_main">
+    
+<thead>
+  <tr>
+    <th class="no-sort"># <span class="arrow"></span></th>
+    <th>Пэйж <span class="arrow"></span></th>
+    <th data-type="num">Дагагчийн тоо <span class="arrow"></span></th>
+    <th data-type="num">Постын тоо <span class="arrow"></span></th>
+    <th data-type="num">Хандалтын тоо <span class="arrow"></span></th>
+    <th class="no-sort">Холбоос <span class="arrow"></span></th>
+  </tr>
+</thead>
+
+    <tbody><tr><td><span class='row-no'>1</span></td><td>Cosmix Beauty Mongolia </td><td data-value='242000'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>242,000</span></td><td data-value='24'><span class='heat-chip' style='--bg:#ffe6ed; color:#1f2937; min-width:88px'>24</span></td><td data-value='1013'><span class='heat-chip' style='--bg:#ffe8ef; color:#1f2937; min-width:88px'>1,013</span></td><td><a href='https://www.facebook.com/100064521289254' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>2</span></td><td>MILD Cosmetics</td><td data-value='220000'><span class='heat-chip' style='--bg:#a11654; color:#ffffff; min-width:88px'>220,000</span></td><td data-value='160'><span class='heat-chip' style='--bg:#ffaebf; color:#1f2937; min-width:88px'>160</span></td><td data-value='26930'><span class='heat-chip' style='--bg:#bd2965; color:#ffffff; min-width:88px'>26,930</span></td><td><a href='https://www.facebook.com/100064504787651' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>3</span></td><td>Beauty Japan Cosmetics - Emart салбар </td><td data-value='214000'><span class='heat-chip' style='--bg:#aa1c59; color:#ffffff; min-width:88px'>214,000</span></td><td data-value='241'><span class='heat-chip' style='--bg:#ff83b8; color:#1f2937; min-width:88px'>241</span></td><td data-value='28148'><span class='heat-chip' style='--bg:#af1f5d; color:#ffffff; min-width:88px'>28,148</span></td><td><a href='https://www.facebook.com/100064781976059' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>4</span></td><td>Hankook Cosmetics Mongolia </td><td data-value='170000'><span class='heat-chip' style='--bg:#e14583; color:#ffffff; min-width:88px'>170,000</span></td><td data-value='11'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>11</span></td><td data-value='4118'><span class='heat-chip' style='--bg:#ffd2db; color:#1f2937; min-width:88px'>4,118</span></td><td><a href='https://www.facebook.com/100064758006723' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>5</span></td><td>Beute God </td><td data-value='144000'><span class='heat-chip' style='--bg:#f1589d; color:#1f2937; min-width:88px'>144,000</span></td><td data-value='53'><span class='heat-chip' style='--bg:#ffdbe3; color:#1f2937; min-width:88px'>53</span></td><td data-value='20433'><span class='heat-chip' style='--bg:#ec5194; color:#ffffff; min-width:88px'>20,433</span></td><td><a href='https://www.facebook.com/100083297952897' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>6</span></td><td>Beauty Republic Mongolia </td><td data-value='139000'><span class='heat-chip' style='--bg:#f45ca2; color:#1f2937; min-width:88px'>139,000</span></td><td data-value='582'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>582</span></td><td data-value='15260'><span class='heat-chip' style='--bg:#ff71b5; color:#1f2937; min-width:88px'>15,260</span></td><td><a href='https://www.facebook.com/100064338265560' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>7</span></td><td>Mongolian Beauty Cosmetics </td><td data-value='131000'><span class='heat-chip' style='--bg:#f961aa; color:#1f2937; min-width:88px'>131,000</span></td><td data-value='145'><span class='heat-chip' style='--bg:#ffb6c1; color:#1f2937; min-width:88px'>145</span></td><td data-value='32379'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>32,379</span></td><td><a href='https://www.facebook.com/100063825654555' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>8</span></td><td>QN Cosmetics Mongolia </td><td data-value='115000'><span class='heat-chip' style='--bg:#ff71b5; color:#1f2937; min-width:88px'>115,000</span></td><td data-value='341'><span class='heat-chip' style='--bg:#f25a9f; color:#1f2937; min-width:88px'>341</span></td><td data-value='9735'><span class='heat-chip' style='--bg:#ffa6be; color:#1f2937; min-width:88px'>9,735</span></td><td><a href='https://www.facebook.com/100063744258131' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>9</span></td><td>U Cosmetics </td><td data-value='108000'><span class='heat-chip' style='--bg:#ff7ab6; color:#1f2937; min-width:88px'>108,000</span></td><td data-value='6'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>6</span></td><td data-value='26'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>26</span></td><td><a href='https://www.facebook.com/100082837887220' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>10</span></td><td>Être Belle Cosmetics Mongolia </td><td data-value='88000'><span class='heat-chip' style='--bg:#ff93bb; color:#1f2937; min-width:88px'>88,000</span></td><td data-value='64'><span class='heat-chip' style='--bg:#ffd6df; color:#1f2937; min-width:88px'>64</span></td><td data-value='12570'><span class='heat-chip' style='--bg:#ff8bb9; color:#1f2937; min-width:88px'>12,570</span></td><td><a href='https://www.facebook.com/100066783285406' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>11</span></td><td>CLOUD NINE MONGOLIA</td><td data-value='76000'><span class='heat-chip' style='--bg:#ffa2bd; color:#1f2937; min-width:88px'>76,000</span></td><td data-value='150'><span class='heat-chip' style='--bg:#ffb4c0; color:#1f2937; min-width:88px'>150</span></td><td data-value='7012'><span class='heat-chip' style='--bg:#ffbdc8; color:#1f2937; min-width:88px'>7,012</span></td><td><a href='https://www.facebook.com/100068986451723' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>12</span></td><td>Beauty Secrets </td><td data-value='70000'><span class='heat-chip' style='--bg:#ffaabf; color:#1f2937; min-width:88px'>70,000</span></td><td data-value='110'><span class='heat-chip' style='--bg:#ffc4ce; color:#1f2937; min-width:88px'>110</span></td><td data-value='3472'><span class='heat-chip' style='--bg:#ffd7df; color:#1f2937; min-width:88px'>3,472</span></td><td><a href='https://www.facebook.com/100067615028667' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>13</span></td><td>Makeup Mongolia </td><td data-value='70000'><span class='heat-chip' style='--bg:#ffaabf; color:#1f2937; min-width:88px'>70,000</span></td><td data-value='23'><span class='heat-chip' style='--bg:#ffe7ed; color:#1f2937; min-width:88px'>23</span></td><td data-value='1733'><span class='heat-chip' style='--bg:#ffe3ea; color:#1f2937; min-width:88px'>1,733</span></td><td><a href='https://www.facebook.com/100044919862044' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>14</span></td><td>InnoKbeauty Mongolia </td><td data-value='67000'><span class='heat-chip' style='--bg:#ffaebf; color:#1f2937; min-width:88px'>67,000</span></td><td data-value='132'><span class='heat-chip' style='--bg:#ffbbc6; color:#1f2937; min-width:88px'>132</span></td><td data-value='15754'><span class='heat-chip' style='--bg:#ff6db4; color:#1f2937; min-width:88px'>15,754</span></td><td><a href='https://www.facebook.com/100064001321751' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>15</span></td><td>Flamme Complexe /Store & Service/ </td><td data-value='49000'><span class='heat-chip' style='--bg:#ffc1cb; color:#1f2937; min-width:88px'>49,000</span></td><td data-value='34'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>34</span></td><td data-value='330'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>330</span></td><td><a href='https://www.facebook.com/100064406814028' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>16</span></td><td>Beauty Success Mongolia </td><td data-value='43000'><span class='heat-chip' style='--bg:#ffc7d0; color:#1f2937; min-width:88px'>43,000</span></td><td data-value='206'><span class='heat-chip' style='--bg:#ff96bb; color:#1f2937; min-width:88px'>206</span></td><td data-value='6385'><span class='heat-chip' style='--bg:#ffc2cc; color:#1f2937; min-width:88px'>6,385</span></td><td><a href='https://www.facebook.com/100063811610249' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>17</span></td><td>WIN BEAUTY </td><td data-value='43000'><span class='heat-chip' style='--bg:#ffc7d0; color:#1f2937; min-width:88px'>43,000</span></td><td data-value='9'><span class='heat-chip' style='--bg:#ffecf3; color:#1f2937; min-width:88px'>9</span></td><td data-value='240'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>240</span></td><td><a href='https://www.facebook.com/100071003448714' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>18</span></td><td>K Beauty </td><td data-value='37000'><span class='heat-chip' style='--bg:#ffcdd6; color:#1f2937; min-width:88px'>37,000</span></td><td data-value='16'><span class='heat-chip' style='--bg:#ffeaf0; color:#1f2937; min-width:88px'>16</span></td><td data-value='48'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>48</span></td><td><a href='https://www.facebook.com/100046421746853' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>19</span></td><td>NOTE Cosmetics Mongolia </td><td data-value='36000'><span class='heat-chip' style='--bg:#ffced6; color:#1f2937; min-width:88px'>36,000</span></td><td data-value='40'><span class='heat-chip' style='--bg:#ffe0e7; color:#1f2937; min-width:88px'>40</span></td><td data-value='245'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>245</span></td><td><a href='https://www.facebook.com/100067586083052' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>20</span></td><td>O.TWO.O&Banxeer Cosmetics Mongolia</td><td data-value='35000'><span class='heat-chip' style='--bg:#ffced7; color:#1f2937; min-width:88px'>35,000</span></td><td data-value='3'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>3</span></td><td data-value='44'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>44</span></td><td><a href='https://www.facebook.com/100064021624140' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>21</span></td><td>Aromer Mongolia Албан ёсны борлуулагч </td><td data-value='32000'><span class='heat-chip' style='--bg:#ffd1da; color:#1f2937; min-width:88px'>32,000</span></td><td data-value='20'><span class='heat-chip' style='--bg:#ffe8ef; color:#1f2937; min-width:88px'>20</span></td><td data-value='3520'><span class='heat-chip' style='--bg:#ffd6de; color:#1f2937; min-width:88px'>3,520</span></td><td><a href='https://www.facebook.com/100067642448026' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>22</span></td><td>JULIET-Mongolia</td><td data-value='25000'><span class='heat-chip' style='--bg:#ffd8e0; color:#1f2937; min-width:88px'>25,000</span></td><td data-value='355'><span class='heat-chip' style='--bg:#ef5599; color:#ffffff; min-width:88px'>355</span></td><td data-value='8363'><span class='heat-chip' style='--bg:#ffb3c0; color:#1f2937; min-width:88px'>8,363</span></td><td><a href='https://www.facebook.com/100075944255863' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>23</span></td><td>Beauty Hub cosmetics store</td><td data-value='21000'><span class='heat-chip' style='--bg:#ffdce4; color:#1f2937; min-width:88px'>21,000</span></td><td data-value='43'><span class='heat-chip' style='--bg:#ffdfe6; color:#1f2937; min-width:88px'>43</span></td><td data-value='386'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>386</span></td><td><a href='https://www.facebook.com/100067219183352' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>24</span></td><td>Dr.Hedison Mongolia ••• </td><td data-value='17000'><span class='heat-chip' style='--bg:#ffe0e7; color:#1f2937; min-width:88px'>17,000</span></td><td data-value='30'><span class='heat-chip' style='--bg:#ffe4eb; color:#1f2937; min-width:88px'>30</span></td><td data-value='567'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>567</span></td><td><a href='https://www.facebook.com/100064601029941' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>25</span></td><td>Cleopine Cosmetics Mongolia </td><td data-value='13000'><span class='heat-chip' style='--bg:#ffe4eb; color:#1f2937; min-width:88px'>13,000</span></td><td data-value='7'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>7</span></td><td data-value='257'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>257</span></td><td><a href='https://www.facebook.com/100063902796859' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>26</span></td><td>DowGene Beauty Mongolia</td><td data-value='12000'><span class='heat-chip' style='--bg:#ffe5ec; color:#1f2937; min-width:88px'>12,000</span></td><td data-value='107'><span class='heat-chip' style='--bg:#ffc5cf; color:#1f2937; min-width:88px'>107</span></td><td data-value='10053'><span class='heat-chip' style='--bg:#ffa3bd; color:#1f2937; min-width:88px'>10,053</span></td><td><a href='https://www.facebook.com/61577669578709' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>27</span></td><td>Coconut Cosmetics </td><td data-value='9700'><span class='heat-chip' style='--bg:#ffe7ee; color:#1f2937; min-width:88px'>9,700</span></td><td data-value='2'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>2</span></td><td data-value='5'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>5</span></td><td><a href='https://www.facebook.com/100050222300790' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>28</span></td><td>Sulwhasoo & Hera Cosmetics Mongolia </td><td data-value='9100'><span class='heat-chip' style='--bg:#ffe7ee; color:#1f2937; min-width:88px'>9,100</span></td><td data-value='19'><span class='heat-chip' style='--bg:#ffe8ef; color:#1f2937; min-width:88px'>19</span></td><td data-value='131'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>131</span></td><td><a href='https://www.facebook.com/100063496783494' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>29</span></td><td>ReBeauty Mongolia  (Live Again K-Beauty)</td><td data-value='5700'><span class='heat-chip' style='--bg:#ffebf1; color:#1f2937; min-width:88px'>5,700</span></td><td data-value='36'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>36</span></td><td data-value='38'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>38</span></td><td><a href='https://www.facebook.com/61556942701983' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>30</span></td><td>Pocket beauty Mongolia </td><td data-value='4300'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>4,300</span></td><td data-value='25'><span class='heat-chip' style='--bg:#ffe6ed; color:#1f2937; min-width:88px'>25</span></td><td data-value='241'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>241</span></td><td><a href='https://www.facebook.com/100063481804924' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>31</span></td><td>F7D Skin & Beauty mongolia </td><td data-value='4200'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>4,200</span></td><td data-value='11'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>11</span></td><td data-value='1990'><span class='heat-chip' style='--bg:#ffe1e8; color:#1f2937; min-width:88px'>1,990</span></td><td><a href='https://www.facebook.com/100064197574450' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>32</span></td><td>Beetle cosmetics </td><td data-value='1800'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>1,800</span></td><td data-value='8'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>8</span></td><td data-value='2'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>2</span></td><td><a href='https://www.facebook.com/100037188223451' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>33</span></td><td>Nineless Mongolia </td><td data-value='1200'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>1,200</span></td><td data-value='1'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>1</span></td><td data-value='1'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>1</span></td><td><a href='https://www.facebook.com/100067987276675' target='_blank' rel='noopener'>Open</a></td></tr><tr><td><span class='row-no'>34</span></td><td>Wonjincosmn </td><td data-value='651'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>651</span></td><td data-value='31'><span class='heat-chip' style='--bg:#ffe4eb; color:#1f2937; min-width:88px'>31</span></td><td data-value='18'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>18</span></td><td><a href='https://www.facebook.com/61573190107987' target='_blank' rel='noopener'>Open</a></td></tr></tbody>
+  </table>
+</div>
+<div class="pagination" data-for="tbl_main">
+  <button class="page-btn prev">Prev</button>
+  <span class="pages"></span>
+  <button class="page-btn next">Next</button>
+  <span class="page-info info"></span>
+  <span class="flex-spacer"></span>
+  <label class="page-info">Rows per page</label>
+  <select class="rows-select rpp">
+    <option value="10" selected>10</option>
+    <option value="25">25</option>
+    <option value="50">50</option>
+  </select>
+</div>
+
+    </section>
+
+    
+    <section class="card">
+      <h3>Постын төрөл — Тоо (absolute)</h3>
+      <div class="table-wrap narrow">
+        <table id="tbl_post_too">
+          <thead><tr><th class='no-sort'># <span class='arrow'></span></th><th>Пэйж</th><th data-type='num'>Зураг болон текст пост <span class='arrow'></span></th><th data-type='num'>Рийл <span class='arrow'></span></th><th data-type='num'>Шэйр хийсэн пост <span class='arrow'></span></th><th data-type='num'>Видео пост <span class='arrow'></span></th></tr></thead>
+          <tbody><tr><td><span class='row-no'>1</span></td><td>Beetle cosmetics </td><td data-value='6.0'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>6</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>2</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>2</span></td><td>Makeup Mongolia </td><td data-value='19.0'><span class='heat-chip' style='--bg:#ffe0e8; color:#1f2937; min-width:88px'>19</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='4.0'><span class='heat-chip' style='--bg:#ffb9c4; color:#1f2937; min-width:88px'>4</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>3</span></td><td>K Beauty </td><td data-value='15.0'><span class='heat-chip' style='--bg:#ffe4eb; color:#1f2937; min-width:88px'>15</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>4</span></td><td>Coconut Cosmetics </td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>2</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>5</span></td><td>Pocket beauty Mongolia </td><td data-value='24.0'><span class='heat-chip' style='--bg:#ffdce4; color:#1f2937; min-width:88px'>24</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>6</span></td><td>Sulwhasoo & Hera Cosmetics Mongolia </td><td data-value='19.0'><span class='heat-chip' style='--bg:#ffe0e8; color:#1f2937; min-width:88px'>19</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>7</span></td><td>QN Cosmetics Mongolia </td><td data-value='246.0'><span class='heat-chip' style='--bg:#a81b59; color:#ffffff; min-width:88px'>246</span></td><td data-value='88.0'><span class='heat-chip' style='--bg:#ffa6be; color:#1f2937; min-width:88px'>88</span></td><td data-value='6.0'><span class='heat-chip' style='--bg:#ff96bb; color:#1f2937; min-width:88px'>6</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffdce4; color:#1f2937; min-width:88px'>1</span></td></tr><tr><td><span class='row-no'>8</span></td><td>Beauty Success Mongolia </td><td data-value='12.0'><span class='heat-chip' style='--bg:#ffe6ed; color:#1f2937; min-width:88px'>12</span></td><td data-value='194.0'><span class='heat-chip' style='--bg:#e74c8c; color:#ffffff; min-width:88px'>194</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>9</span></td><td>Mongolian Beauty Cosmetics </td><td data-value='103.0'><span class='heat-chip' style='--bg:#ff91ba; color:#1f2937; min-width:88px'>103</span></td><td data-value='39.0'><span class='heat-chip' style='--bg:#ffd1d9; color:#1f2937; min-width:88px'>39</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffd4dd; color:#1f2937; min-width:88px'>2</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffdce4; color:#1f2937; min-width:88px'>1</span></td></tr><tr><td><span class='row-no'>10</span></td><td>Cleopine Cosmetics Mongolia </td><td data-value='4.0'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>4</span></td><td data-value='3.0'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>3</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>11</span></td><td>InnoKbeauty Mongolia </td><td data-value='78.0'><span class='heat-chip' style='--bg:#ffadbf; color:#1f2937; min-width:88px'>78</span></td><td data-value='50.0'><span class='heat-chip' style='--bg:#ffc8d1; color:#1f2937; min-width:88px'>50</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffd4dd; color:#1f2937; min-width:88px'>2</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffc9d2; color:#1f2937; min-width:88px'>2</span></td></tr><tr><td><span class='row-no'>12</span></td><td>O.TWO.O&Banxeer Cosmetics Mongolia</td><td data-value='3.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>3</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>13</span></td><td>F7D Skin & Beauty mongolia </td><td data-value='6.0'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>6</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>2</span></td><td data-value='3.0'><span class='heat-chip' style='--bg:#ffc7d0; color:#1f2937; min-width:88px'>3</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>14</span></td><td>Beauty Republic Mongolia </td><td data-value='277.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>277</span></td><td data-value='292.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>292</span></td><td data-value='5.0'><span class='heat-chip' style='--bg:#ffa8be; color:#1f2937; min-width:88px'>5</span></td><td data-value='8.0'><span class='heat-chip' style='--bg:#e74b8c; color:#ffffff; min-width:88px'>8</span></td></tr><tr><td><span class='row-no'>15</span></td><td>Flamme Complexe /Store & Service/ </td><td data-value='22.0'><span class='heat-chip' style='--bg:#ffdee5; color:#1f2937; min-width:88px'>22</span></td><td data-value='10.0'><span class='heat-chip' style='--bg:#ffe8ee; color:#1f2937; min-width:88px'>10</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffc9d2; color:#1f2937; min-width:88px'>2</span></td></tr><tr><td><span class='row-no'>16</span></td><td>MILD Cosmetics</td><td data-value='113.0'><span class='heat-chip' style='--bg:#ff86b8; color:#1f2937; min-width:88px'>113</span></td><td data-value='41.0'><span class='heat-chip' style='--bg:#ffcfd8; color:#1f2937; min-width:88px'>41</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>1</span></td><td data-value='5.0'><span class='heat-chip' style='--bg:#ff82b8; color:#1f2937; min-width:88px'>5</span></td></tr><tr><td><span class='row-no'>17</span></td><td>Cosmix Beauty Mongolia </td><td data-value='14.0'><span class='heat-chip' style='--bg:#ffe5ec; color:#1f2937; min-width:88px'>14</span></td><td data-value='10.0'><span class='heat-chip' style='--bg:#ffe8ee; color:#1f2937; min-width:88px'>10</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>18</span></td><td>Dr.Hedison Mongolia ••• </td><td data-value='23.0'><span class='heat-chip' style='--bg:#ffdde5; color:#1f2937; min-width:88px'>23</span></td><td data-value='7.0'><span class='heat-chip' style='--bg:#ffeaf0; color:#1f2937; min-width:88px'>7</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>19</span></td><td>Hankook Cosmetics Mongolia </td><td data-value='4.0'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>4</span></td><td data-value='5.0'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>5</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffc9d2; color:#1f2937; min-width:88px'>2</span></td></tr><tr><td><span class='row-no'>20</span></td><td>Beauty Japan Cosmetics - Emart салбар </td><td data-value='158.0'><span class='heat-chip' style='--bg:#f55ca3; color:#1f2937; min-width:88px'>158</span></td><td data-value='54.0'><span class='heat-chip' style='--bg:#ffc5ce; color:#1f2937; min-width:88px'>54</span></td><td data-value='17.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>17</span></td><td data-value='12.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>12</span></td></tr><tr><td><span class='row-no'>21</span></td><td>Être Belle Cosmetics Mongolia </td><td data-value='22.0'><span class='heat-chip' style='--bg:#ffdee5; color:#1f2937; min-width:88px'>22</span></td><td data-value='29.0'><span class='heat-chip' style='--bg:#ffd8e0; color:#1f2937; min-width:88px'>29</span></td><td data-value='4.0'><span class='heat-chip' style='--bg:#ffb9c4; color:#1f2937; min-width:88px'>4</span></td><td data-value='9.0'><span class='heat-chip' style='--bg:#db3d78; color:#ffffff; min-width:88px'>9</span></td></tr><tr><td><span class='row-no'>22</span></td><td>Beauty Hub cosmetics store</td><td data-value='16.0'><span class='heat-chip' style='--bg:#ffe3ea; color:#1f2937; min-width:88px'>16</span></td><td data-value='26.0'><span class='heat-chip' style='--bg:#ffdbe3; color:#1f2937; min-width:88px'>26</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffdce4; color:#1f2937; min-width:88px'>1</span></td></tr><tr><td><span class='row-no'>23</span></td><td>NOTE Cosmetics Mongolia </td><td data-value='24.0'><span class='heat-chip' style='--bg:#ffdce4; color:#1f2937; min-width:88px'>24</span></td><td data-value='15.0'><span class='heat-chip' style='--bg:#ffe4eb; color:#1f2937; min-width:88px'>15</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>24</span></td><td>Beauty Secrets </td><td data-value='67.0'><span class='heat-chip' style='--bg:#ffb8c3; color:#1f2937; min-width:88px'>67</span></td><td data-value='43.0'><span class='heat-chip' style='--bg:#ffcdd6; color:#1f2937; min-width:88px'>43</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>25</span></td><td>Aromer Mongolia Албан ёсны борлуулагч </td><td data-value='4.0'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>4</span></td><td data-value='8.0'><span class='heat-chip' style='--bg:#ffe9f0; color:#1f2937; min-width:88px'>8</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='8.0'><span class='heat-chip' style='--bg:#e74b8c; color:#ffffff; min-width:88px'>8</span></td></tr><tr><td><span class='row-no'>26</span></td><td>Nineless Mongolia </td><td data-value='1.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>27</span></td><td>CLOUD NINE MONGOLIA</td><td data-value='95.0'><span class='heat-chip' style='--bg:#ff9abc; color:#1f2937; min-width:88px'>95</span></td><td data-value='54.0'><span class='heat-chip' style='--bg:#ffc5ce; color:#1f2937; min-width:88px'>54</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>28</span></td><td>WIN BEAUTY </td><td data-value='6.0'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>6</span></td><td data-value='3.0'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>3</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>29</span></td><td>JULIET-Mongolia</td><td data-value='161.0'><span class='heat-chip' style='--bg:#f35aa0; color:#1f2937; min-width:88px'>161</span></td><td data-value='188.0'><span class='heat-chip' style='--bg:#ea4f91; color:#ffffff; min-width:88px'>188</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffd4dd; color:#1f2937; min-width:88px'>2</span></td><td data-value='4.0'><span class='heat-chip' style='--bg:#ff9cbc; color:#1f2937; min-width:88px'>4</span></td></tr><tr><td><span class='row-no'>30</span></td><td>U Cosmetics </td><td data-value='6.0'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>6</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>31</span></td><td>Beute God </td><td data-value='26.0'><span class='heat-chip' style='--bg:#ffdae2; color:#1f2937; min-width:88px'>26</span></td><td data-value='27.0'><span class='heat-chip' style='--bg:#ffdae2; color:#1f2937; min-width:88px'>27</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>32</span></td><td>ReBeauty Mongolia  (Live Again K-Beauty)</td><td data-value='30.0'><span class='heat-chip' style='--bg:#ffd7df; color:#1f2937; min-width:88px'>30</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>1</span></td><td data-value='5.0'><span class='heat-chip' style='--bg:#ffa8be; color:#1f2937; min-width:88px'>5</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>33</span></td><td>Wonjincosmn </td><td data-value='29.0'><span class='heat-chip' style='--bg:#ffd8e0; color:#1f2937; min-width:88px'>29</span></td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>2</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>34</span></td><td>DowGene Beauty Mongolia</td><td data-value='85.0'><span class='heat-chip' style='--bg:#ffa5be; color:#1f2937; min-width:88px'>85</span></td><td data-value='22.0'><span class='heat-chip' style='--bg:#ffdee6; color:#1f2937; min-width:88px'>22</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination" data-for="tbl_post_too">
+        <button class="page-btn prev">Prev</button>
+        <span class="pages"></span>
+        <button class="page-btn next">Next</button>
+        <span class="page-info info"></span>
+        <span class="flex-spacer"></span>
+        <label class="page-info">Rows per page</label>
+        <select class="rows-select rpp">
+          <option value="5" selected>10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </section>
+    
+    <section class="card">
+      <h3>Постын төрөл — Хандалт (absolute)</h3>
+      <div class="table-wrap narrow">
+        <table id="tbl_post_handalt">
+          <thead><tr><th class='no-sort'># <span class='arrow'></span></th><th>Пэйж</th><th data-type='num'>Зураг болон текст пост <span class='arrow'></span></th><th data-type='num'>Рийл <span class='arrow'></span></th><th data-type='num'>Шэйр хийсэн пост <span class='arrow'></span></th><th data-type='num'>Видео пост <span class='arrow'></span></th></tr></thead>
+          <tbody><tr><td><span class='row-no'>1</span></td><td>Beetle cosmetics </td><td data-value='2.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>2</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>2</span></td><td>Makeup Mongolia </td><td data-value='1659.0'><span class='heat-chip' style='--bg:#ffc8d2; color:#1f2937; min-width:88px'>1,659</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='74.0'><span class='heat-chip' style='--bg:#ffc5cf; color:#1f2937; min-width:88px'>74</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>3</span></td><td>K Beauty </td><td data-value='45.0'><span class='heat-chip' style='--bg:#ffeef5; color:#1f2937; min-width:88px'>45</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='3.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>3</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>4</span></td><td>Coconut Cosmetics </td><td data-value='5.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>5</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>5</span></td><td>Pocket beauty Mongolia </td><td data-value='227.0'><span class='heat-chip' style='--bg:#ffeaf1; color:#1f2937; min-width:88px'>227</span></td><td data-value='14.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>14</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>6</span></td><td>Sulwhasoo & Hera Cosmetics Mongolia </td><td data-value='131.0'><span class='heat-chip' style='--bg:#ffecf3; color:#1f2937; min-width:88px'>131</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>7</span></td><td>QN Cosmetics Mongolia </td><td data-value='4682.0'><span class='heat-chip' style='--bg:#ff70b5; color:#1f2937; min-width:88px'>4,682</span></td><td data-value='4891.0'><span class='heat-chip' style='--bg:#ffc1cb; color:#1f2937; min-width:88px'>4,891</span></td><td data-value='156.0'><span class='heat-chip' style='--bg:#ff8cb9; color:#1f2937; min-width:88px'>156</span></td><td data-value='6.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>6</span></td></tr><tr><td><span class='row-no'>8</span></td><td>Beauty Success Mongolia </td><td data-value='92.0'><span class='heat-chip' style='--bg:#ffedf4; color:#1f2937; min-width:88px'>92</span></td><td data-value='6293.0'><span class='heat-chip' style='--bg:#ffb2c0; color:#1f2937; min-width:88px'>6,293</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>9</span></td><td>Mongolian Beauty Cosmetics </td><td data-value='7712.0'><span class='heat-chip' style='--bg:#cf3570; color:#ffffff; min-width:88px'>7,712</span></td><td data-value='24183.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>24,183</span></td><td data-value='404.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>404</span></td><td data-value='80.0'><span class='heat-chip' style='--bg:#ffeaf1; color:#1f2937; min-width:88px'>80</span></td></tr><tr><td><span class='row-no'>10</span></td><td>Cleopine Cosmetics Mongolia </td><td data-value='252.0'><span class='heat-chip' style='--bg:#ffeaf0; color:#1f2937; min-width:88px'>252</span></td><td data-value='5.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>5</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>11</span></td><td>InnoKbeauty Mongolia </td><td data-value='7858.0'><span class='heat-chip' style='--bg:#c9316d; color:#ffffff; min-width:88px'>7,858</span></td><td data-value='7734.0'><span class='heat-chip' style='--bg:#ffa0bd; color:#1f2937; min-width:88px'>7,734</span></td><td data-value='88.0'><span class='heat-chip' style='--bg:#ffbdc7; color:#1f2937; min-width:88px'>88</span></td><td data-value='74.0'><span class='heat-chip' style='--bg:#ffebf1; color:#1f2937; min-width:88px'>74</span></td></tr><tr><td><span class='row-no'>12</span></td><td>O.TWO.O&Banxeer Cosmetics Mongolia</td><td data-value='44.0'><span class='heat-chip' style='--bg:#ffeef5; color:#1f2937; min-width:88px'>44</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>13</span></td><td>F7D Skin & Beauty mongolia </td><td data-value='203.0'><span class='heat-chip' style='--bg:#ffebf1; color:#1f2937; min-width:88px'>203</span></td><td data-value='1729.0'><span class='heat-chip' style='--bg:#ffdfe6; color:#1f2937; min-width:88px'>1,729</span></td><td data-value='58.0'><span class='heat-chip' style='--bg:#ffced7; color:#1f2937; min-width:88px'>58</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>14</span></td><td>Beauty Republic Mongolia </td><td data-value='5796.0'><span class='heat-chip' style='--bg:#f2599e; color:#1f2937; min-width:88px'>5,796</span></td><td data-value='7681.0'><span class='heat-chip' style='--bg:#ffa1bd; color:#1f2937; min-width:88px'>7,681</span></td><td data-value='42.0'><span class='heat-chip' style='--bg:#ffd7df; color:#1f2937; min-width:88px'>42</span></td><td data-value='1741.0'><span class='heat-chip' style='--bg:#ff6bb4; color:#1f2937; min-width:88px'>1,741</span></td></tr><tr><td><span class='row-no'>15</span></td><td>Flamme Complexe /Store & Service/ </td><td data-value='172.0'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>172</span></td><td data-value='140.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>140</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='18.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>18</span></td></tr><tr><td><span class='row-no'>16</span></td><td>MILD Cosmetics</td><td data-value='6810.0'><span class='heat-chip' style='--bg:#e34786; color:#ffffff; min-width:88px'>6,810</span></td><td data-value='18566.0'><span class='heat-chip' style='--bg:#d43874; color:#ffffff; min-width:88px'>18,566</span></td><td data-value='24.0'><span class='heat-chip' style='--bg:#ffe2e9; color:#1f2937; min-width:88px'>24</span></td><td data-value='1530.0'><span class='heat-chip' style='--bg:#ff7db7; color:#1f2937; min-width:88px'>1,530</span></td></tr><tr><td><span class='row-no'>17</span></td><td>Cosmix Beauty Mongolia </td><td data-value='152.0'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>152</span></td><td data-value='861.0'><span class='heat-chip' style='--bg:#ffe7ee; color:#1f2937; min-width:88px'>861</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>18</span></td><td>Dr.Hedison Mongolia ••• </td><td data-value='524.0'><span class='heat-chip' style='--bg:#ffe3ea; color:#1f2937; min-width:88px'>524</span></td><td data-value='43.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>43</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>19</span></td><td>Hankook Cosmetics Mongolia </td><td data-value='155.0'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>155</span></td><td data-value='430.0'><span class='heat-chip' style='--bg:#ffebf2; color:#1f2937; min-width:88px'>430</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='3533.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>3,533</span></td></tr><tr><td><span class='row-no'>20</span></td><td>Beauty Japan Cosmetics - Emart салбар </td><td data-value='9860.0'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>9,860</span></td><td data-value='17520.0'><span class='heat-chip' style='--bg:#de417e; color:#ffffff; min-width:88px'>17,520</span></td><td data-value='281.0'><span class='heat-chip' style='--bg:#e24685; color:#ffffff; min-width:88px'>281</span></td><td data-value='487.0'><span class='heat-chip' style='--bg:#ffd0d8; color:#1f2937; min-width:88px'>487</span></td></tr><tr><td><span class='row-no'>21</span></td><td>Être Belle Cosmetics Mongolia </td><td data-value='963.0'><span class='heat-chip' style='--bg:#ffd9e1; color:#1f2937; min-width:88px'>963</span></td><td data-value='11221.0'><span class='heat-chip' style='--bg:#ff74b5; color:#1f2937; min-width:88px'>11,221</span></td><td data-value='75.0'><span class='heat-chip' style='--bg:#ffc4ce; color:#1f2937; min-width:88px'>75</span></td><td data-value='311.0'><span class='heat-chip' style='--bg:#ffdbe3; color:#1f2937; min-width:88px'>311</span></td></tr><tr><td><span class='row-no'>22</span></td><td>Beauty Hub cosmetics store</td><td data-value='245.0'><span class='heat-chip' style='--bg:#ffeaf0; color:#1f2937; min-width:88px'>245</span></td><td data-value='133.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>133</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='8.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>8</span></td></tr><tr><td><span class='row-no'>23</span></td><td>NOTE Cosmetics Mongolia </td><td data-value='165.0'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>165</span></td><td data-value='77.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>77</span></td><td data-value='3.0'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>3</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>24</span></td><td>Beauty Secrets </td><td data-value='1380.0'><span class='heat-chip' style='--bg:#ffcfd8; color:#1f2937; min-width:88px'>1,380</span></td><td data-value='2092.0'><span class='heat-chip' style='--bg:#ffdbe3; color:#1f2937; min-width:88px'>2,092</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>25</span></td><td>Aromer Mongolia Албан ёсны борлуулагч </td><td data-value='234.0'><span class='heat-chip' style='--bg:#ffeaf0; color:#1f2937; min-width:88px'>234</span></td><td data-value='1351.0'><span class='heat-chip' style='--bg:#ffe3ea; color:#1f2937; min-width:88px'>1,351</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='1935.0'><span class='heat-chip' style='--bg:#f860a8; color:#1f2937; min-width:88px'>1,935</span></td></tr><tr><td><span class='row-no'>26</span></td><td>Nineless Mongolia </td><td data-value='1.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>27</span></td><td>CLOUD NINE MONGOLIA</td><td data-value='3546.0'><span class='heat-chip' style='--bg:#ff94bb; color:#1f2937; min-width:88px'>3,546</span></td><td data-value='3446.0'><span class='heat-chip' style='--bg:#ffced7; color:#1f2937; min-width:88px'>3,446</span></td><td data-value='20.0'><span class='heat-chip' style='--bg:#ffe4eb; color:#1f2937; min-width:88px'>20</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>28</span></td><td>WIN BEAUTY </td><td data-value='207.0'><span class='heat-chip' style='--bg:#ffebf1; color:#1f2937; min-width:88px'>207</span></td><td data-value='33.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>33</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>29</span></td><td>JULIET-Mongolia</td><td data-value='3511.0'><span class='heat-chip' style='--bg:#ff95bb; color:#1f2937; min-width:88px'>3,511</span></td><td data-value='4792.0'><span class='heat-chip' style='--bg:#ffc2cb; color:#1f2937; min-width:88px'>4,792</span></td><td data-value='17.0'><span class='heat-chip' style='--bg:#ffe6ed; color:#1f2937; min-width:88px'>17</span></td><td data-value='43.0'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>43</span></td></tr><tr><td><span class='row-no'>30</span></td><td>U Cosmetics </td><td data-value='26.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>26</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>31</span></td><td>Beute God </td><td data-value='8332.0'><span class='heat-chip' style='--bg:#b82562; color:#ffffff; min-width:88px'>8,332</span></td><td data-value='12101.0'><span class='heat-chip' style='--bg:#fe68b3; color:#1f2937; min-width:88px'>12,101</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>32</span></td><td>ReBeauty Mongolia  (Live Again K-Beauty)</td><td data-value='31.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>31</span></td><td data-value='7.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>7</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>33</span></td><td>Wonjincosmn </td><td data-value='17.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>17</span></td><td data-value='1.0'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>1</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr><tr><td><span class='row-no'>34</span></td><td>DowGene Beauty Mongolia</td><td data-value='1749.0'><span class='heat-chip' style='--bg:#ffc6d0; color:#1f2937; min-width:88px'>1,749</span></td><td data-value='8304.0'><span class='heat-chip' style='--bg:#ff99bc; color:#1f2937; min-width:88px'>8,304</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td><td data-value='0.0'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>0</span></td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination" data-for="tbl_post_handalt">
+        <button class="page-btn prev">Prev</button>
+        <span class="pages"></span>
+        <button class="page-btn next">Next</button>
+        <span class="page-info info"></span>
+        <span class="flex-spacer"></span>
+        <label class="page-info">Rows per page</label>
+        <select class="rows-select rpp">
+          <option value="5" selected>10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </section>
+    
+
+    
+    <section class="card">
+      <h3>ТОП 30 хандалттай постууд</h3>
+      <div class="table-wrap">
+        <table id="tbl_top_posts">
+          
+    <thead>
+      <tr>
+        <th class="no-sort"># <span class="arrow"></span></th>
+        <th>url <span class="arrow"></span></th>
+        <th>Пост текст <span class="arrow"></span></th>
+        <th>Хамтрал <span class="arrow"></span></th>
+        <th>Постын төрөл <span class="arrow"></span></th>
+        <th data-type="num">Нийт хандалт <span class="arrow"></span></th>
+        <th>Пэйж <span class="arrow"></span></th>
+      </tr>
+    </thead>
+    
+          <tbody><tr><td><span class='row-no'>1</span></td><td><a href='https://www.facebook.com/reel/3944291089217585/' target='_blank' rel='noopener'>Open</a></td><td>❇️Ээжийн эзгүйд ч тэгээд амьдраад л байна дөө👦🙎🏻‍♂️👌Ээждээ захисан юмыг нь аваад араас нь очихоос🥰🫰
+Энийг эндээс аваарай Amuulai Healthy</td><td>Todoo</td><td>REEL</td><td data-value='10937'><span class='heat-chip' style='--bg:#800040; color:#ffffff; min-width:88px'>10,937</span></td><td>MILD Cosmetics</td></tr><tr><td><span class='row-no'>2</span></td><td><a href='https://www.facebook.com/reel/632620102461733/' target='_blank' rel='noopener'>Open</a></td><td>Гүнж болох гэтэл...🤭🤣</td><td>Mongolian Beauty Cosmetics</td><td>REEL</td><td data-value='10840'><span class='heat-chip' style='--bg:#830242; color:#ffffff; min-width:88px'>10,840</span></td><td>Mongolian Beauty Cosmetics </td></tr><tr><td><span class='row-no'>3</span></td><td><a href='https://www.facebook.com/reel/687319544228833/' target='_blank' rel='noopener'>Open</a></td><td>Үзэсгэлэнтэй мундаг бүсгүйдээ баяр хүргэхгүй байхын араггүй нээ "Гэгээн муза" Алтан цомыг шагналыг гартаа атгаж мөн  "Ододтой бүжиглэе" шоуны 2-р улирлын ялагч, цомын эзэн болсон жүжигчин Т.Энэрэлдээ халуун баяр хүргэе! 🤩🏆✨👏</td><td>Être Belle Cosmetics Mongolia</td><td>REEL</td><td data-value='8677'><span class='heat-chip' style='--bg:#d33873; color:#ffffff; min-width:88px'>8,677</span></td><td>Être Belle Cosmetics Mongolia </td></tr><tr><td><span class='row-no'>4</span></td><td><a href='https://www.facebook.com/reel/1980987525973911/' target='_blank' rel='noopener'>Open</a></td><td>🧬 Генийн шинжлэх ухаанд суурилсан, бүрэн итгэж болох гоо сайхны шийдэл ✨
+Doopiemong брэндийн арчилгааны шийдлүүд нь зүүн дорнын уламжлалт найрлага + орчин үеийн молекул биологийн судалгаа дээр тулгуурласан генетикт нийцтэй, шинжлэх ухаанд суурилсан ухаалаг шийдлийг санал болгож байна.
+✔️ Хуйхны эсүүдийг сэргээж, үсний бүтцийг дотроос нь нөхөн төлжүүлнэ
+✔️ Химийн хорт нөлөөгүй, мэдрэмтгий арьсанд ч тохиромжтой
+✔️ Шинжлэх ухаан + уламжлалт мэдлэгийн төгс хослол
+🌱 Байгалийн ид шид
+🔬 Шинжлэх ухааны баталгаа
+💧 Итгэлтэй хэрэглээ
+
+💸ҮНЭ:168,000₮
+
+🛒Онлайн дэлгүүрээр зочлох : https://azshop.mn
+🤙🏻Захиалах утас: 7288-0000
+Үнэгүй хүргүүлэн авах боломжтой
+Бэлэн худалдаалагдаж буй салбарууд:
+🏬УИД - 1 давхар
+🏬Их Наяд Плаза – 1 давхар
+🏬Түмэн Молл – 1 давхар
+🏬Сансар И-Март – 2 давхар
+🏬3, 4 хороолол, Номин – 1 давхар
+🏬Саруул худалдааны төв – 1 давхар
+🏬Paradise Plaza – 1 давхар
+🏬UG Arena - Төмөр ертөнц
+🏬River Garden – River Center – 1 давхар
+🏬Park Od Mall – 3 давхар
+🏬Хүннү Молл – 1 давхар
+🏬Central Mall - 1 давхар</td><td>DowGene Beauty Mongolia</td><td>REEL</td><td data-value='5617'><span class='heat-chip' style='--bg:#ff75b6; color:#1f2937; min-width:88px'>5,617</span></td><td>DowGene Beauty Mongolia</td></tr><tr><td><span class='row-no'>5</span></td><td><a href='https://www.facebook.com/reel/714174927849666/' target='_blank' rel='noopener'>Open</a></td><td>Ойлгосон нь 👍🏻😂😂</td><td>Mongolian Beauty Cosmetics</td><td>REEL</td><td data-value='4520'><span class='heat-chip' style='--bg:#ff98bb; color:#1f2937; min-width:88px'>4,520</span></td><td>Mongolian Beauty Cosmetics </td></tr><tr><td><span class='row-no'>6</span></td><td><a href='https://www.facebook.com/Shuuderheen/videos/1762578167949341/' target='_blank' rel='noopener'>Open</a></td><td>Шүүдэрхэний явуулын салонд ийм юм болсон байдаг 🤣🤣🤣
+
+Nightingale бол арьсны эмч 👩‍⚕️ 
+Эмчлээд Эмчлээд явчихдаг байгаа шооо 😂😂😂</td><td>Shuuderhen P.</td><td>VIDEO</td><td data-value='3491'><span class='heat-chip' style='--bg:#ffb7c2; color:#1f2937; min-width:88px'>3,491</span></td><td>Hankook Cosmetics Mongolia </td></tr><tr><td><span class='row-no'>7</span></td><td><a href='https://www.facebook.com/reel/703737545499821/' target='_blank' rel='noopener'>Open</a></td><td>⭐Оддын гоо үзэсгэлэнг тодруулагч: 𝗕𝗲𝘂𝘁𝗲 𝗚𝗼𝗱 ⭐
+Монголын гоо сайхны салбарт “шинэ түүхийг бичигч” Beute God брэнд нь “Ододтой бүжиглэе-2” шоуны арьс арчилгаа болон нүүр будалтын бүтээгдэхүүний албан ёсны хамтрагчаар сонгогдон ажиллаж байна. 👏👏👏
+
+🌟 Дэлхийн стандартад нийцсэн бүтээгдэхүүн
+💧 Хөлрөлт усанд тэсвэртэй удаан тогтоцтой нүүр будалт
+🌿 Төрөл бүрийн арьсанд тохиромжтой байгалийн орц найрлага
+
+Beute God-н хамт олон дэлхийн гоо сайхны шилдэг туршлага, стандартыг шингээсэн чанартай бүтээгдэхүүнээ монголын хэрэглэгчдэд хүргэхээр амжилттай ажиллаж байна.
+
+🌐www.beutegod.mn
+🏪 Номин, Сансар, HomePlaza, Efes, Carrefour супермаркетууд болон Улаанбаатар хотын 9 дүүрэг, 21 аймагт 100+ гэрээт борлуулагчдаар дамжин худалдаалагдаж байна.
+🌸 Beute God - Гоо үзэсгэлэнг тодруулна</td><td>Beute God</td><td>REEL</td><td data-value='3401'><span class='heat-chip' style='--bg:#ffb9c4; color:#1f2937; min-width:88px'>3,401</span></td><td>Beute God </td></tr><tr><td><span class='row-no'>8</span></td><td><a href='https://www.facebook.com/reel/2650421521827811/' target='_blank' rel='noopener'>Open</a></td><td>Будалтын маань бичлэгэнд найз залуу маань дуу оруулав😂❤️. Муухан эмэгтэйгээс дээр нүүр будалтын мэдлэгтэй хүн байна өө. Та хэдэд аль хэсэг нь инээдтэй байв? Надад бол багстай крем 🤣🤣🤣</td><td>Mongolian Beauty Cosmetics</td><td>REEL</td><td data-value='3085'><span class='heat-chip' style='--bg:#ffc1cb; color:#1f2937; min-width:88px'>3,085</span></td><td>Mongolian Beauty Cosmetics </td></tr><tr><td><span class='row-no'>9</span></td><td><a href='https://www.facebook.com/reel/1388534675783646/' target='_blank' rel='noopener'>Open</a></td><td>Умагаас асууя. Өдөржин шумуулнаас хамгаалах салфетка, цацаж хамгаалдаг цацлага хөдөө явахдаа заавал авч яваарай</td><td>Tomoko Ibukuro</td><td>REEL</td><td data-value='2886'><span class='heat-chip' style='--bg:#ffc6cf; color:#1f2937; min-width:88px'>2,886</span></td><td>Beauty Japan Cosmetics - Emart салбар </td></tr><tr><td><span class='row-no'>10</span></td><td><a href='https://www.facebook.com/reel/1454122935753367/' target='_blank' rel='noopener'>Open</a></td><td>Michidmaa Michka-тай BJC-д шинээр ирсэн мистүүдийг туршицгаая⚡️💧</td><td>Beauty Japan Mongolia</td><td>REEL</td><td data-value='2807'><span class='heat-chip' style='--bg:#ffc7d1; color:#1f2937; min-width:88px'>2,807</span></td><td>Beauty Japan Cosmetics - Emart салбар </td></tr><tr><td><span class='row-no'>11</span></td><td><a href='https://www.facebook.com/mongolianbeauty1/posts/pfbid0Y3d3b7vM8nxxDYdFvK5ZE4Hv3RMv6mKHiWmG8WbEeMGzRbDBaB3WZ1zSZ67MfE3Rl' target='_blank' rel='noopener'>Open</a></td><td>Ekaterina online shop  page дээр like дараад нэгдээрэй манайхаан. 
+
+Адилхан онлайн бизнес эрхэлдэг хүний хувьд пэйжээ алдана гэдэг ямар хэцүү болохыг маш сайн ойлгож байна. Олон жилийн хөдөлмөр, гэнэт алга болно гэдэг үнэхээр харамсалтай… 😞
+
+Удахгүй хуучин шигээ олон хэрэглэгчидтэй, хайр дүүрэн хуудас болж чадна гэдэгт итгэлтэй байна. 🫶
+
+500,000₮-ийн бүтээгдэхүүн бэлэглэж байна.❤️❤️❤️
+
+Лайк дарж нэгдсэнээ коммент хэсэгт үлдээгээрэй манайхаан. ☺️
+
+Амжилт хүсье ээ! ❤️
+Хүчтэй байгаарай!
+
+#EkaterinaOnlineShop</td><td>Mongolian Beauty Cosmetics</td><td>POST</td><td data-value='2577'><span class='heat-chip' style='--bg:#ffcdd6; color:#1f2937; min-width:88px'>2,577</span></td><td>Mongolian Beauty Cosmetics </td></tr><tr><td><span class='row-no'>12</span></td><td><a href='https://www.facebook.com/reel/685992727624837/' target='_blank' rel='noopener'>Open</a></td><td>Францын алдарт Нови группын Beauty Success Paris-ийн Азийн анхны салбарт дэлхийн тансаг зэрэглэлийн үнэртэн & гоо сайхны брендүүдийн франчайз.
+
+📦100,000₮ ба түүнээс дээш үнийн дүнтэй худалдан авалтад ХҮРГЭЛТ ҮНЭГҮЙ. 
+
+Хаяг: River Garden хотхон, River Street 320 байр 102 тоот.
+
+Утас: 7776-8899
+
+#perfumes #beautysuccessparis #beautysuccessmongolia #rivergarden #riverstreet #ulaanbaatar #mongolia</td><td>Beauty Success Mongolia</td><td>REEL</td><td data-value='2426'><span class='heat-chip' style='--bg:#ffd0d9; color:#1f2937; min-width:88px'>2,426</span></td><td>Beauty Success Mongolia </td></tr><tr><td><span class='row-no'>13</span></td><td><a href='https://www.facebook.com/permalink.php?story_fbid=pfbid0Lg6sPySGsXCaRLTLGXUzJetJckDAm69ZKZ377UaQ2bvWB3D2jdLDZajNjo9otAxtl&id=100083297952897' target='_blank' rel='noopener'>Open</a></td><td>Монголын АНХНЫ 𝗖𝗨𝗦𝗛𝗜𝗢𝗡 одоо болтол хэрэглэж үзээгүй байгаа юм биш биз? 😉
+Нээлтийн хямдрал дуусах ⌛ хугацаа явсаар...
+
+💧 Чийгшүүлнэ
+✨ Өөгүй, гэрэлтсэн болгоно
+☀️ SPF хамгаалалттай
+🌿 Арьсанд ээлтэй, vegan найрлагатай
+💄 M21 | B21 | B23 – Өөрт тохирох өнгөө гэрээтүүд дээр очиж тестерлэж үзээд, сонгоорой
+
+Нээлтийн үнэ: 26'400₮
+Онлайн захиалга https://beutegod.mn/products/226155/601582
+
+🏪 Номин, Сансар, HomePlaza, Efes, Carrefour супермаркетууд болон Улаанбаатар хотын 9 дүүрэг, 21 аймагт 100+ гэрээт борлуулагчдаар дамжин худалдаалагдаж байна.
+👉Күюшин нь зөвхөн гэрээт салбарууд болон онлайнаар худалдаалагдаж байна
+📍Гэрээтүүдийн хаяг байршлыг хуудасны хамгийн дээд талын ХАЯГ БАЙРШИЛ хэсгээс хараарай.
+
+🌸 Beute God - Гоо үзэсгэлэнг тодруулна
+#BeuteGod  #FlawlessGlow #cushion</td><td>Beute God</td><td>POST</td><td data-value='2335'><span class='heat-chip' style='--bg:#ffd3db; color:#1f2937; min-width:88px'>2,335</span></td><td>Beute God </td></tr><tr><td><span class='row-no'>14</span></td><td><a href='https://www.facebook.com/reel/1142694327679414/' target='_blank' rel='noopener'>Open</a></td><td>Өдөр болгон ингэдэг тэ 😂 тэгээд эцсийн сонголт нь биед амар хувцас байдаг дөө. гэхдээ нүүрээ будцан байхад яадын тэ 😄</td><td>Mongolian Beauty Cosmetics</td><td>REEL</td><td data-value='2310'><span class='heat-chip' style='--bg:#ffd3dc; color:#1f2937; min-width:88px'>2,310</span></td><td>Mongolian Beauty Cosmetics </td></tr><tr><td><span class='row-no'>15</span></td><td><a href='https://www.facebook.com/reel/1683951685640325/' target='_blank' rel='noopener'>Open</a></td><td>🎁GIVEAWAY🎁 эхэллээ!
+
+🎉 3 жилийнхээ ойн баяраар 3 дахин их аз, 3 дахин их бэлэг хуваалцана аа! 🎁✨
+
+Хэрхэн оролцох вэ гэж үү? 👇
+1️⃣ Энэ reels-г  LIKE хийнэ.
+2️⃣ Коммент хэсэнт нэг найзаа mention хийнэ. 👭
+
+🏆 Азтангуудыг зарлах өдөр: 2025.08.16
+
+✨ Азтан болж баярын бэлгээ хүлээж аваарай! 🎁
+Таны аз өнөөдөр шовойж магадгүй 🤞</td><td>InnoKbeauty Mongolia</td><td>REEL</td><td data-value='1977'><span class='heat-chip' style='--bg:#ffdbe3; color:#1f2937; min-width:88px'>1,977</span></td><td>InnoKbeauty Mongolia </td></tr><tr><td><span class='row-no'>16</span></td><td><a href='https://www.facebook.com/reel/1319825046814511/' target='_blank' rel='noopener'>Open</a></td><td>Өглөө амжуулдаг ажил Энэ толбо арилгагч 3 төрөл байдаг1. Тоос шорооны толбо2. Хоол тосны толбо3. Зах ханцуйн бохирдолТус тус толбоны чанарт тааруулж хэрэглээрэй. Beauty Japan Mongolia</td><td>Tomoko Ibukuro</td><td>REEL</td><td data-value='1747'><span class='heat-chip' style='--bg:#ffe1e8; color:#1f2937; min-width:88px'>1,747</span></td><td>Beauty Japan Cosmetics - Emart салбар </td></tr><tr><td><span class='row-no'>17</span></td><td><a href='https://www.facebook.com/reel/1054014776870040/' target='_blank' rel='noopener'>Open</a></td><td>Аавын дуу оруулгатай Skin care routine 🩷</td><td>Beauty Japan Mongolia</td><td>REEL</td><td data-value='1552'><span class='heat-chip' style='--bg:#ffe5ec; color:#1f2937; min-width:88px'>1,552</span></td><td>Beauty Japan Cosmetics - Emart салбар </td></tr><tr><td><span class='row-no'>18</span></td><td><a href='https://www.facebook.com/reel/1241036481049237/' target='_blank' rel='noopener'>Open</a></td><td>▫ Тослог холимог арьсанд ямар төрлийн нарны тос санал болгох вэ? 
+
+📍 Бүх салбар дэлгүүрт
+📍 Хүргүүлж авах: https://mild.mn/t/skin-care/protect/suncream</td><td>MILD Cosmetics</td><td>REEL</td><td data-value='1537'><span class='heat-chip' style='--bg:#ffe5ec; color:#1f2937; min-width:88px'>1,537</span></td><td>MILD Cosmetics</td></tr><tr><td><span class='row-no'>19</span></td><td><a href='https://www.facebook.com/reel/1213385373469469/' target='_blank' rel='noopener'>Open</a></td><td>ҮНЭГҮЙ ХОНХНЫ БАЯРЫН БУДАЛТ! Дурсамж дүүрэн баярын өдрөө хамгийн үзэсгэлэнтэй төрхөөрөө угтаарай 🤩🥳🤭
+
+"𝗕𝗲𝘂𝘁𝗲 𝗚𝗼𝗱" брэндийн бүтээгдэхүүнийг ашиглан өөрийн гоо сайхны мэдрэмжээ харуулсан нүүр будалтын 𝗥𝗲𝗲𝗹 хийн уралдаанд оролцох боломжтой. Оролцогчдоос шалгарсан 1 үзэсгэлэнтэй охины хонхны баярын будалтыг бид ҮНЭ ТӨЛБӨРГҮЙ хийж өгөх юм.☺️ 
+
+Уралдааны хугацаа: 5 сарыг 20 дуустал ⌛
+Хэрхэн оролцох вэ?: Өөрийн сошиал хаягандаа reels бичлэгээ оруулаад Beute God брэндийг мэншион хийгээрэй. 
+🏆Ялагчийг 5/23нд тодруулна
+
+Будалтад ашигласан Beute God-н бүтээгдэхүүнүүд: 
+✅Чийгшүүлэх мини мист-12'500₮
+✅Чийгшүүлэгч тонер-14'500₮
+✅Төгс хамгаалалт нарны тос-33'000₮
+✅3-in-1 цайруулах праймер-33'000₮ 
+✅Cushion-26'400₮
+Хамтран ажилласан: TUVZA 
+Манай вебээр зочлоод бүтээгдэхүүний талаар дэлгэрэнгүй мэдээллүүдийг аваарай 😉
+🌐www.beutegod.mn
+
+🌸 Beute God - Гоо үзэсгэлэнг тодруулна
+#Beutegod #ХонхныБаяр2025 #БудалтынНууц #ГооҮзэсгэлэнгээТодруулъя</td><td>Beute God</td><td>REEL</td><td data-value='1524'><span class='heat-chip' style='--bg:#ffe6ed; color:#1f2937; min-width:88px'>1,524</span></td><td>Beute God </td></tr><tr><td><span class='row-no'>20</span></td><td><a href='https://www.facebook.com/reel/1433027807980312/' target='_blank' rel='noopener'>Open</a></td><td>💖 Та ердөө ганцхан хацар өнгөлөгчөөр нүүрний хэлбэрээ хүссэнээрээ өөрчилж болдгийг мэдэх үү? 😍
+
+Нэгхэн бүтээгдэхүүнээр өөрийн төрхөө хүссэнээрээ хувиргах боломжтой гэдэг гайхалтай биш гэж үү? ✨
+
+www.beautysecrets.mn
+
+#BlushHack #MakeupTips #BeautySecretsMN #KBeauty #FaceShape</td><td>Beauty Secrets</td><td>REEL</td><td data-value='1522'><span class='heat-chip' style='--bg:#ffe6ed; color:#1f2937; min-width:88px'>1,522</span></td><td>Beauty Secrets </td></tr><tr><td><span class='row-no'>21</span></td><td><a href='https://www.facebook.com/reel/1267862678456467/' target='_blank' rel='noopener'>Open</a></td><td>Үзэсгэлэнтэй жүжигчин Otgontuya Bazargur эгчдээ баярлалаа😍🩷Make up buy:𝐄𝐧𝐤𝐡𝐥𝐞𝐧 𝐌𝐚𝐤𝐞 𝐮𝐩 𝐒𝐭𝐮𝐝𝐢𝐨🎬💄💋</td><td>Être Belle Cosmetics Mongolia</td><td>REEL</td><td data-value='1472'><span class='heat-chip' style='--bg:#ffe7ee; color:#1f2937; min-width:88px'>1,472</span></td><td>Être Belle Cosmetics Mongolia </td></tr><tr><td><span class='row-no'>22</span></td><td><a href='https://www.facebook.com/reel/1301591181682374/' target='_blank' rel='noopener'>Open</a></td><td>Бид оффистоо хамтран ажиллах найзуудаа хайж байна.🙌🏻
+
+- Дэлгүүрийн супервайзор
+- Байгууллагын борлуулалтын менежер 
+
+Дээрх 2 ажлын байран дээр шинэ гишүүнээ хайж байгаа бөгөөд арьс арчилгаанд сонирхолтой шинийг эрэлхийлэгч ажилдаа акул нь бол чи яг бидний хайсан хүн мөн шүү~ 😎
+Тав тухтай орчинд өндөр цалинтай, хөөрхөн хамт олонтой, аялалтай ажлын байр хүлээж байгаа тул эргэлзэлгүй анкетаа илгээгээрэй~
+
+https://www.zangia.mn/company/CLOUD-NINE-BEAUTY</td><td>CLOUD NINE MONGOLIA</td><td>REEL</td><td data-value='1399'><span class='heat-chip' style='--bg:#ffe9ef; color:#1f2937; min-width:88px'>1,399</span></td><td>CLOUD NINE MONGOLIA</td></tr><tr><td><span class='row-no'>23</span></td><td><a href='https://www.facebook.com/reel/769896312239135/' target='_blank' rel='noopener'>Open</a></td><td>𝐄𝐲𝐞𝐥𝐢𝐧𝐞𝐫 𝟏𝟓.𝟎₮</td><td>QN Cosmetics Mongolia</td><td>REEL</td><td data-value='1376'><span class='heat-chip' style='--bg:#ffe9f0; color:#1f2937; min-width:88px'>1,376</span></td><td>QN Cosmetics Mongolia </td></tr><tr><td><span class='row-no'>24</span></td><td><a href='https://www.facebook.com/PocketZeroMN/posts/pfbid02rbzj3PguiLo2mmazFNKYHZCAUkE6TBnVdazLqkd5KifHKiYRBFJrswpsEi7WGLHal' target='_blank' rel='noopener'>Open</a></td><td>Beauty Japan Cosmetics-ийн 500,000 төгрөгийн худалдан авалтын эрхийн бичгийн эзэд тодроход ердөө 8 хоног...⏰
+
+🍄 PocketZero | Beauty Japan Mongolia 🍄
+
+Бөөн бөөн бэлгээр дүүрэн "Zero Reels"-ийхээ сүүлийн дугаарыг үзэж амжсан уу, покетчууд аа... 2025.05.31 дуустал "Beauty Japan Mongolia"-ын хамт олон зөвхөн #Pocketzero хэрэглэгчдэд зориулан:
+
+🎁 Арьс оношилгоо үнэгүй хийж, үйлчлэн
+🎁 Бүх бүтээгдэхүүнээ 10% хямдруулж,
+🎁 Худалдан авалт бүрд + Алдарт "Акабако" өтгөн сүүний найрлагат саванг бэлгэнд өгч,
+
+Тэгээд бүр дээрээс нь....🤫
+
+🔖 100,000 төгрөгөөс дээш худалдан авалт бүрээ #PocketZero үйлчилгээг ашиглан урьдчилгаагүй, шимтгэлгүй 2-6 хуваах нөхцөлөөр төлсөн хүмүүс дундаас азтай 2 хэрэглэгчийг ТУС БҮР 500,000 ТӨГРӨГИЙН ХУДАЛДАН АВАЛТЫН ЭРХИЙН БИЧГЭЭР шагнах бөөн, бөөн бүр давхар, давхар бэлэг урамшууллыг санал болгосон байна шүү, цаана чинь...🤗
+
+🚨 Энэ л амралтын өдрүүдээр амжиж, өөрт хамгийн ойр BJC-ийн салбараас хүссэн бүтээгдэхүүнүүдээ PocketZero-оороо аваад, дээрх бөөн бөөн бэлгүүдийн эзэн болоорой🚀.
+--
+📍 Салбаруудын байршил: https://beautyjapan.mn/
+--
+☎️ 7533-7272
+
+ХҮССЭНЭЭ АВААД, ДАРАА ТӨЛ
+#Pocket #Pocketzero #BuyNowPayLater</td><td>PocketZero</td><td>POST</td><td data-value='1335'><span class='heat-chip' style='--bg:#ffeaf1; color:#1f2937; min-width:88px'>1,335</span></td><td>Beauty Japan Cosmetics - Emart салбар </td></tr><tr><td><span class='row-no'>25</span></td><td><a href='https://www.facebook.com/reel/1052363193182636/' target='_blank' rel='noopener'>Open</a></td><td>👵 Хүзүүний арьс нүүрний арьснаас нимгэн мөн хөгшрөлтийн шинж тэмдэгт илүү мэдрэмтгий байдаг. Тийм учир хүзүүндээ илүү сайн арчилгаа хийж өгөх хэрэгтэй шүү ! 
+
+Хичнээн гоё нүүртэй ч хүзүү нь үрчлээ суусан үед тийм ч гоё харагддаггүй тэ? 🧐 
+
+Хүзүүндээ тавихад тохиромжтой #lalachuu bandmask хэрэглээрэй. 😉
+
+Үнэ : 56.000₮</td><td>InnoKbeauty Mongolia</td><td>REEL</td><td data-value='1266'><span class='heat-chip' style='--bg:#ffecf2; color:#1f2937; min-width:88px'>1,266</span></td><td>InnoKbeauty Mongolia </td></tr><tr><td><span class='row-no'>26</span></td><td><a href='https://www.facebook.com/makeupmongoliastore/posts/pfbid02sqJx1jXjwQFuLCJ6HMBYRnp9EUQPX6eJeqGvoxyJJujqMHvSnVuxh5nzyDd8xWdGl' target='_blank' rel='noopener'>Open</a></td><td>Байнга маникюрт орж гелэн будгаар будуулсаар хумснууд мань гэмтээд, нимгэрээд, бас байнга маникюр явах нь залхуутай санагдаж байтал энэ сайхан лакыг олсноос хойш ёстой гэртээ л сайхан 2-3 мин дотор маникюр педикюр хийчихдэг болсон. #Zoya нь эрүүл, химийн найрлагагүй орцтой тул хумс гэмтээхгүй, жирэмсэн үедээ будсан ч болдог, тэгээд хамгийн гайхалтай нь бол тогтоц юм. Ёрдийн ацетоноор арилдаг лак мөртлөө арилна гэж байхгүй. Энэ өнгө гоё байгаа биз? Ямар ч төрлийн арьсан дээр зохицож, маш цэвэрхэн харагдуулдаг.</td><td>Makeup Mongolia</td><td>POST</td><td data-value='1219'><span class='heat-chip' style='--bg:#ffedf3; color:#1f2937; min-width:88px'>1,219</span></td><td>Makeup Mongolia </td></tr><tr><td><span class='row-no'>27</span></td><td><a href='https://www.facebook.com/reel/1439575743745925/' target='_blank' rel='noopener'>Open</a></td><td>Эмээ Англиар яриад нэх хөөрхөн ♥️ Солонгос Улсаас орж ирдэг Нүүр Будгуудыг  InnoKbeauty Mongolia  Сонирхон Үзээрэй.</td><td>Ardiin Ania Gigi</td><td>REEL</td><td data-value='1187'><span class='heat-chip' style='--bg:#ffeef4; color:#1f2937; min-width:88px'>1,187</span></td><td>InnoKbeauty Mongolia </td></tr><tr><td><span class='row-no'>28</span></td><td><a href='https://www.facebook.com/permalink.php?story_fbid=pfbid0vuYQDiA6U8VqrBtDRXYwyvRNyaV11czYJtiVRNsiyhiTFNcjS1DR5eKjZKD4eSd9l&id=100083297952897' target='_blank' rel='noopener'>Open</a></td><td>💖✨ Glow Up хийх үү? Давхар бэлэгтэй урамшуулал эхэллээ
+Мэдээлэл авах бол шууд гэртээ хүргүүлэх бол comment хэсэгт 💖 үлдээгээрэй.
+
+💎 Cushion + Запас/Refill/ худалдан авалт + 38,500₮-ийн үнэ бүхий бэлэг дагалдана 😲
+💎 Нүхжилтийн эсрэг багц худалдан авалт+ Hydrogel mask 3ш гэх мэт давхар бэлэгтэй урамшууллууд зарлагдсан байна шүү 👍
+
+📌 “Хэдэн хүртэл үргэлжлэх вэ?” гэж үү 😂
+Хүмүүсийн хурд л мэднэ, маргааш гэхэд ч дуусчихаж магадгүй⌛
+
+🌐 www.beutegod.mn
+📍Гэрээтүүдийн хаяг байршлыг хуудасны хамгийн дээд талын ХАЯГ БАЙРШИЛ хэсгээс хараарай.
+
+🌸 Beute God - Гоо үзэсгэлэнг тодруулна</td><td>Beute God</td><td>POST</td><td data-value='1155'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>1,155</span></td><td>Beute God </td></tr><tr><td><span class='row-no'>29</span></td><td><a href='https://www.facebook.com/reel/724077756683814/' target='_blank' rel='noopener'>Open</a></td><td>🌼🌸Spring буюу хаврын өнгөтэй гэдгээ өдий 50-н тал наслахдаа мэдлээ шдээ 🤣 
+Гэхдээ та нарт миний хуучин cool tone таалагдаж байна уу? Шинэ warm tone маань таалагдаж байна уу? 
+
+👉🏻Энэ филтер тикток дээр байсан шүү. Мөн будалтаа дагаж хийхэд асуух бүтээгдэхүүн байвал асуугаарай. 🩷</td><td>Mongolian Beauty Cosmetics</td><td>REEL</td><td data-value='1140'><span class='heat-chip' style='--bg:#ffeff5; color:#1f2937; min-width:88px'>1,140</span></td><td>Mongolian Beauty Cosmetics </td></tr><tr><td><span class='row-no'>30</span></td><td><a href='https://www.facebook.com/reel/1240456584062033/' target='_blank' rel='noopener'>Open</a></td><td>Usnii oil, serum, mistuudiin yalgaa 💧💇‍♀️</td><td>Beauty Japan Mongolia</td><td>REEL</td><td data-value='1113'><span class='heat-chip' style='--bg:#fff0f6; color:#1f2937; min-width:88px'>1,113</span></td><td>Beauty Japan Cosmetics - Emart салбар </td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination" data-for="tbl_top_posts">
+        <button class="page-btn prev">Prev</button>
+        <span class="pages"></span>
+        <button class="page-btn next">Next</button>
+        <span class="page-info info"></span>
+        <span class="flex-spacer"></span>
+        <label class="page-info">Rows per page</label>
+        <select class="rows-select rpp">
+          <option value="5" selected>5</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </section>
+    
+  </div>
+  
+<script>
+(function(){
+  function setupTable(tableId){
+    const table = document.getElementById(tableId);
+    if(!table) return;
+    const tbody = table.querySelector("tbody");
+    const headerCells = Array.from(table.querySelectorAll("thead th")).filter(th => !th.classList.contains("no-sort"));
+    let rows = Array.from(tbody.querySelectorAll("tr"));
+    const totalRows = rows.length;
+
+    const controls = table.closest(".card") ? table.closest(".card").querySelector(`.pagination[data-for="${tableId}"]`) :
+                     document.querySelector(`.pagination[data-for="${tableId}"]`);
+    const prevBtn = controls.querySelector(".prev");
+    const nextBtn = controls.querySelector(".next");
+    const pagesWrap = controls.querySelector(".pages");
+    const info = controls.querySelector(".info");
+    const rpp = controls.querySelector(".rpp");
+
+    let currentPage = 1;
+    let rowsPerPage = parseInt(rpp.value,10);
+    const totalPages = () => Math.max(1, Math.ceil(totalRows / rowsPerPage));
+    let sortState = { colIndex: null, dir: "asc" };
+
+    function getCellValue(tr, index){
+      const td = tr.children[index];
+      if(!td) return "";
+      const th = headerCells[index-1];
+      const type = th ? th.dataset.type : null;
+      if(type === "num"){
+        const raw = td.dataset.value ?? td.textContent;
+        const v = parseFloat(String(raw).replace(/[^0-9.-]/g,''));
+        if (isNaN(v)) return -Infinity;
+        return v;
+      }
+      return (td.textContent || "").trim().toLowerCase();
+    }
+
+    function sortBy(index){
+      if (sortState.colIndex === index) sortState.dir = (sortState.dir === "asc") ? "desc" : "asc";
+      else { sortState.colIndex = index; sortState.dir = "asc"; }
+      headerCells.forEach(th => th.removeAttribute("aria-sort"));
+      const th = headerCells[index-1]; if (th) th.setAttribute("aria-sort", sortState.dir);
+
+      rows.sort((a,b)=>{
+        const va = getCellValue(a,index);
+        const vb = getCellValue(b,index);
+        if (va < vb) return sortState.dir === "asc" ? -1 : 1;
+        if (va > vb) return sortState.dir === "asc" ? 1 : -1;
+        return 0;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+      currentPage = 1; renderButtons(); render();
+    }
+
+    function renderButtons(){
+      pagesWrap.innerHTML = "";
+      for(let p=1;p<=totalPages();p++){
+        const btn = document.createElement("button");
+        btn.className = "page-btn" + (p===currentPage ? " active" : "");
+        btn.textContent = p;
+        btn.addEventListener("click", ()=>{ currentPage=p; render(); });
+        pagesWrap.appendChild(btn);
+      }
+    }
+
+    function render(){
+      const start = (currentPage-1)*rowsPerPage;
+      const end = start + rowsPerPage;
+      rows.forEach((tr, idx)=>{
+        const no = tr.querySelector(".row-no");
+        if(no) no.textContent = (idx+1).toString();
+        tr.style.display = (idx>=start && idx<end) ? "" : "none";
+      });
+      Array.from(pagesWrap.children).forEach((btn, idx)=>{
+        if(idx+1===currentPage) btn.classList.add("active"); else btn.classList.remove("active");
+      });
+      prevBtn.disabled = currentPage===1;
+      nextBtn.disabled = currentPage===totalPages();
+      info.textContent = "Page " + currentPage + " of " + totalPages() + " • Showing " + (Math.min(end,totalRows)-start) + " of " + totalRows;
+    }
+
+    headerCells.forEach((th,i)=>{ const index=i+1; th.addEventListener("click", ()=>sortBy(index)); });
+    prevBtn.addEventListener("click", ()=>{ if(currentPage>1){ currentPage--; render(); } });
+    nextBtn.addEventListener("click", ()=>{ if(currentPage<totalPages()){ currentPage++; render(); } });
+    rpp.addEventListener("change", (e)=>{ rowsPerPage=parseInt(e.target.value,10); currentPage=1; renderButtons(); render(); });
+
+    renderButtons(); render();
+  }
+
+  ["tbl_main","tbl_post_too","tbl_post_handalt","tbl_top_posts"].forEach(setupTable);
+})();
+</script>
+
+</body>
+</html>
